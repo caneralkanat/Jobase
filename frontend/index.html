@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobase — Find your next role</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">jo<span>base</span></div>
+  <div class="header-meta">PostgreSQL + pgvector</div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">semantic job search</div>
+  <h1>Find roles that match <em>what you know,</em> not just what you type.</h1>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="backend developer, python, remote..." />
+    <button onclick="search()">SEARCH</button>
+  </div>
+  <div class="search-hints">
+    <span class="hint" onclick="setSearch('backend')">backend</span>
+    <span class="hint" onclick="setSearch('remote')">remote</span>
+    <span class="hint" onclick="setSearch('python')">python</span>
+    <span class="hint" onclick="setSearch('rpa automation')">rpa automation</span>
+    <span class="hint" onclick="setSearch('devops')">devops</span>
+  </div>
+</div>
+
+<div class="main">
+  <div class="results-header">
+    <div class="results-count" id="resultsCount">loading jobs...</div>
+  </div>
+  <div class="job-list" id="jobList">
+    <div class="loading">fetching jobs</div>
+  </div>
+</div>
+
+<!-- Apply modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal">
+    <div class="modal-label">Apply now</div>
+    <div class="modal-title" id="modalJobTitle">—</div>
+    <div class="form-group">
+      <label>Full name</label>
+      <input type="text" id="applicantInput" placeholder="Your name" />
+    </div>
+    <div class="form-group">
+      <label>Email address</label>
+      <input type="email" id="emailInput" placeholder="you@example.com" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" id="submitBtn" onclick="submitApplication()">APPLY →</button>
+    </div>
+    <div class="modal-feedback" id="modalFeedback"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
